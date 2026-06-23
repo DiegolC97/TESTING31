@@ -1,0 +1,63 @@
+{
+  "extends": ["next/core-web-vitals", "next/typescript", "prettier"],
+  "rules": {
+    "@typescript-eslint/no-explicit-any": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "@application/*",
+              "@infrastructure/*",
+              "@interfaces/*",
+              "**/application/*",
+              "**/infrastructure/*",
+              "**/interfaces/*"
+            ],
+            "message": "Domain layer must not import from outer layers. See CLAUDE.md."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/application/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@infrastructure/*",
+                  "@interfaces/*",
+                  "**/infrastructure/*",
+                  "**/interfaces/*"
+                ],
+                "message": "Application layer may only import from domain. See CLAUDE.md."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/interfaces/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@infrastructure/*", "**/infrastructure/*"],
+                "message": "Interfaces must go through application use cases, not infrastructure directly. See CLAUDE.md."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
